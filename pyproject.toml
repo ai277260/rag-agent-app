@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "faiss-cpu==1.12.0; sys_platform == 'win32' and python_version < '3.14'",
+    "faiss-cpu; sys_platform != 'win32' or python_version >= '3.14'",
+    "fastapi",
+    "httpx",
+    "markdown",
+    "numpy",
+    "openai",
+    "pydantic>=2",
+    "pypdf",
+    "tzdata",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio", "respx"]
+
+[tool.setuptools.packages.find]
+include = ["agent_rag*"]
+exclude = ["agent_rag.tests*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"agent_rag.eval" = ["questions.json", "documents/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["agent_rag/tests"]
